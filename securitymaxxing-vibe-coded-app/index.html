@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Security-Maxxed My Vibe Coded App Before My Next Deploy — 30 Checks That Actually Matter — Danish Filmmaker</title>
+<meta name="description" content="I vibe code fast. My AI builds the app, I ship it, and I move on. That speed is a skill — but last week I realised my app had API keys sitting in the…">
+<link rel="canonical" href="https://dani-google.github.io/blog/securitymaxxing-vibe-coded-app/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I Security-Maxxed My Vibe Coded App Before My Next Deploy — 30 Checks That Actually Matter">
+<meta property="og:description" content="I vibe code fast. My AI builds the app, I ship it, and I move on. That speed is a skill — but last week I realised my app had API keys sitting in the…">
+<meta property="og:url" content="https://dani-google.github.io/blog/securitymaxxing-vibe-coded-app/">
+<link rel="stylesheet" href="/style.css">
+<style>
+.blog-card h1 { margin: 0 0 8px; font-size: 1.5rem; line-height: 1.3; }
+.blog-body h2 { color: var(--text); margin: 26px 0 8px; font-size: 1.25rem; }
+.blog-body h3 { color: var(--text); margin: 22px 0 6px; font-size: 1.1rem; }
+.blog-body ul, .blog-body ol { margin: 0 0 14px; padding-left: 22px; }
+.blog-body li { margin-bottom: 6px; }
+.blog-body a { color: var(--accent); }
+.blog-body blockquote { border-left: 3px solid var(--accent); margin: 0 0 14px; padding: 4px 0 4px 14px; }
+.blog-body pre { overflow-x: auto; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; margin: 0 0 14px; }
+.blog-body code { font-size: 0.92em; }
+.blog-body table { border-collapse: collapse; margin: 0 0 14px; width: 100%; }
+.blog-body th, .blog-body td { border: 1px solid var(--border, #333); padding: 8px; text-align: left; }
+.related { margin-top: 26px; border-top: 1px solid var(--border, #333); padding-top: 14px; }
+.related h2 { margin-top: 0; }
+.related ul { list-style: none; padding-left: 0; }
+.related li { margin-bottom: 8px; }
+.tldr { background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin: 0 0 18px; }
+.tldr p { margin: 0; }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+.pager a { color: var(--accent); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "I Security-Maxxed My Vibe Coded App Before My Next Deploy — 30 Checks That Actually Matter", "description": "I vibe code fast. My AI builds the app, I ship it, and I move on. That speed is a skill — but last week I realised my app had API keys sitting in the…", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Danish Khan"}, "url": "https://dani-google.github.io/blog/securitymaxxing-vibe-coded-app/", "mainEntityOfPage": "https://dani-google.github.io/blog/securitymaxxing-vibe-coded-app/"}</script>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="/#top">&gt; DANISH</a>
+  <nav>
+    <a href="/#work">Work</a>
+    <a href="/#services">Services</a>
+    <a href="/#tools">Tools</a>
+    <a href="/#about">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/#contact" class="nav-cta">DM for work</a>
+  </nav>
+</header>
+<main>
+  <section class="section">
+    <article class="blog-card reveal open">
+      <div class="blog-meta"><span>9 December 2026</span><span class="tag">Free AI Tools</span></div>
+      <h1>I Security-Maxxed My Vibe Coded App Before My Next Deploy — 30 Checks That Actually Matter</h1>
+      <div class="blog-body">
+<div class="tldr"><p><strong>Short answer:</strong> I vibe code fast. My AI builds the app, I ship it, and I move on. That speed is a skill — but last week I realised my app had API keys sitting in the frontend, no rate limits on my AI endpoints, and a storage bucket anyone could read.</p></div>
+<p>I vibe code fast. My AI builds the app, I ship it, and I move on. That speed is a skill — but last week I realised my app had API keys sitting in the frontend, no rate limits on my AI endpoints, and a storage bucket anyone could read. Shipping fast got me live. Shipping safe is what keeps me in business.</p>
+<p>So I took Suraj Sharma&#x27;s 30-point security checklist and turned it into the exact steps I now run before every deploy. Here they are, grouped so you can do them in order.</p>
+<h2>1. My Secrets Stay Out of the Code</h2>
+<ol>
+<li>Move every API key out of my frontend — keys live in server-side env vars only, never in shipped JavaScript.</li>
+<li>Add <code>.env</code> to <code>.gitignore</code> before my first commit — not after, before.</li>
+<li>Rotate any key that ever touched GitHub — if it was committed once, even for a minute, it is burned. I revoke it and issue a new one.</li>
+</ol>
+<h2>2. My Database and Auth Actually Protect Users</h2>
+<ol start="4">
+<li>Turn on Row Level Security for every table — no table ships without RLS.</li>
+<li>Never trust the client — I validate everything on the server, even if the UI already checked it.</li>
+<li>Check auth on every API route, not just the UI — hiding a button is not security.</li>
+<li>Check ownership — can user A read user B&#x27;s data? I test this with two accounts before I deploy.</li>
+<li>Use passkeys or a real auth provider. If I store passwords, argon2 or bcrypt only — never plain text, never MD5.</li>
+<li>Expire sessions and tokens — logins do not last forever.</li>
+</ol>
+<h2>3. My App Survives Abuse, Not Just Normal Use</h2>
+<ol start="10">
+<li>Rate limit login, signup and password reset — brute force gets boring fast when it is throttled.</li>
+<li>Rate limit my AI endpoints before someone drains my credits — one bad actor should not empty my OpenAI balance in an afternoon.</li>
+<li>Set hard spending caps on OpenAI, Anthropic and my cloud — a cap is the difference between a bad day and a ruined month.</li>
+<li>Add CSRF protection on state-changing requests — every form that changes something gets a token.</li>
+</ol>
+<h2>4. My Inputs, Queries and Files Are Locked Down</h2>
+<ol start="14">
+<li>Use parameterized queries — no string-built SQL, ever.</li>
+<li>Sanitize user input before rendering it — that is how I stop XSS.</li>
+<li>Validate file uploads by type and size, and store them outside my app server.</li>
+<li>Make storage buckets private by default — public is a choice I make deliberately, never the default.</li>
+</ol>
+<h2>5. My Traffic, Cookies and Headers Are Hardened</h2>
+<ol start="18">
+<li>Lock CORS to my own domains, never <code>*</code>.</li>
+<li>Use HTTPS everywhere with HSTS on.</li>
+<li>Set secure, httpOnly, sameSite cookies — my session cookie is not readable from JavaScript.</li>
+<li>Add security headers — CSP with frame-ancestors, HSTS, nosniff.</li>
+</ol>
+<h2>6. My Logs, Errors and Dependencies Do Not Leak</h2>
+<ol start="22">
+<li>Verify webhook signatures (Stripe, GitHub, etc.) — I never trust a webhook just because it arrived.</li>
+<li>Never return stack traces or raw errors to users — errors go to my logs, users get a clean message.</li>
+<li>Strip secrets and PII from my logs.</li>
+<li>Run <code>npm audit</code> and update vulnerable packages before I deploy.</li>
+<li>Check that the packages my AI suggested actually exist — AI hallucinates package names, and typosquatted packages are real.</li>
+</ol>
+<h2>7. My AI Itself Is Part of the Attack Surface</h2>
+<ol start="27">
+<li>Guard LLM features against prompt injection — including text hidden in docs, emails and web pages my app reads.</li>
+<li>Never give my coding agent prod database keys, and never let it run tools without approval.</li>
+<li>Audit every MCP server and agent skill before I install it — a skill is code, and code can steal keys.</li>
+<li>Ask my AI to attack my app before someone else does — I make it try to break in, then I fix what it finds.</li>
+</ol>
+<h2>My Deploy Checklist (Copy This)</h2>
+<p>Before I hit deploy, I run this in 5 minutes: keys out of frontend, <code>.env</code> ignored, RLS on, auth on every route, rate limits on, spending caps set, <code>npm audit</code> clean, headers on. If one fails, I fix it first. The deploy waits — my users&#x27; data does not.</p>
+<p>Shipping fast is a skill. Shipping safe is what keeps me in business. Bookmark this before your next deploy — and send it to a vibe coder you know.</p>
+
+      </div>
+    </article>
+    <nav class="pager">
+      <span><a href="/blog/">All articles</a></span><span><a href="/blog/antigravity-secret-tricks/">5 Antigravity Tricks I Use Every Day with Gemini Neon →</a></span>
+    </nav>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2026 Danish Filmmaker</p>
+  <p class="footer-tag">Built frame by frame.</p>
+  <a href="/#top" class="to-top">Back to top ↑</a>
+</footer>
+<script src="/script.js"></script>
+</body>
+</html>
